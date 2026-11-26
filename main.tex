@@ -174,7 +174,7 @@
 		      \vspace{1ex}
 		      \begin{itemize}
 			      \item[$\quad \longrightarrow$ ] Computing \( \theta^* \) is \bad{NP-Hard}
-			            even when \( d \) is fixed \citep{froese2023hard}.
+			            even when \( d_0 \) is fixed \citep{froese2023hard}.
 		      \end{itemize}
 
 		      \pause
@@ -194,48 +194,48 @@
 
 \end{frame}
 
-\begin{frame}{Motivation: Cost of Local Optimization}
+%\begin{frame}{Motivation: Cost of Local Optimization}
 
-	Consider OpenAI's \good{GPT-4 model}:
-	\vspace{1ex}
-	\pause
+%    Consider OpenAI's \good{GPT-4 model}:
+%    \vspace{1ex}
+%    \pause
 
-	\begin{itemize}
-		\item GPT-4 has \bad{\( 1.8 \) trillion} parameters;
-		      \vspace{0.5ex}
-		      \pause
+%    \begin{itemize}
+%        \item GPT-4 has \bad{\( 1.8 \) trillion} parameters;
+%              \vspace{0.5ex}
+%              \pause
 
-		\item It was trained on \bad{\( \approx 13 \) trillion} tokens;
-		      \vspace{0.5ex}
-		      \pause
+%        \item It was trained on \bad{\( \approx 13 \) trillion} tokens;
+%              \vspace{0.5ex}
+%              \pause
 
-		\item Training used \bad{25,000 A100s} for 90 to 100 days;
-		      \vspace{0.5ex}
-		      \pause
+%        \item Training used \bad{25,000 A100s} for 90 to 100 days;
+%              \vspace{0.5ex}
+%              \pause
 
-		\item At \$1 per A100 hour, GPT-4 cost \bad{\( \approx \$63 \) million} dollars.
-	\end{itemize}
+%        \item At \$1 per A100 hour, GPT-4 cost \bad{\( \approx \$63 \) million} dollars.
+%    \end{itemize}
 
-	\pause
-	\horizontalrule
+%    \pause
+%    \horizontalrule
 
-	\textbf{Takeaway}:
-	\pause
-	\begin{itemize}
-		\item LLMs like GPT-4 are \bad{huge} and \bad{extremely expensive} to
-		      train.
-		      \pause
-		      \vspace{0.5ex}
+%    \textbf{Takeaway}:
+%    \pause
+%    \begin{itemize}
+%        \item LLMs like GPT-4 are \bad{huge} and \bad{extremely expensive} to
+%              train.
+%              \pause
+%              \vspace{0.5ex}
 
-		\item GPT-4 was released early 2023 --- \good{frontier models} consume even
-		      more compute for pre-training and fine-tuning.
-	\end{itemize}
+%        \item GPT-4 was released early 2023 --- \good{frontier models} consume even
+%              more compute for pre-training and fine-tuning.
+%    \end{itemize}
 
-	\source{https://the-decoder.com/gpt-4-architecture-datasets-costs-and-more-leaked/}
+%    \source{https://the-decoder.com/gpt-4-architecture-datasets-costs-and-more-leaked/}
 
-\end{frame}
+%\end{frame}
 
-\begin{frame}{Motivation: Training Artifacts}
+\begin{frame}{Motivation: Identity of Trained Models}
 
 	\begin{itemize}
 		\item But what is actually coming out of (pre)-training?
@@ -288,7 +288,7 @@
 		      \pause
 
 		\item We hope that \( \theta^* \) \good{performs better}:
-		      global optimization should improve (pre)-training, model alignment, etc.
+		      global optimization might improve training, fine-tuning, etc.
 
 		      \vspace{1ex}
 		      \pause
@@ -336,8 +336,8 @@
 
 \begin{frame}{Linear Tensor Models: Flavor of Results}
 
-	\textbf{Basic Idea}: We start with a \bad{non-convex} optimization problem
-	and derive an equivalent \good{convex} program.
+	\textbf{Basic Idea}: We start with the \bad{non-convex} training problem
+	for a ReLU network and derive an equivalent \good{convex} program.
 
 	\pause
 	\vspace{2em}
@@ -349,8 +349,8 @@
 		\item The global minima have the same values: \( p^* = q^* \)
 		      \vspace{1em}
 		      \pause
-		\item We can map every global minimum \( u^* \) for one problem into
-		      a global minimum \( v^* \) of the other.
+		\item We can map every global minimum \( \theta^* \) for one problem into
+		      a global minimum \( T^* \) of the other.
 	\end{itemize}
 
 	\pause
@@ -372,11 +372,15 @@
 	\begin{columns}
 		\column{0.5\textwidth}
 		\begin{itemize}
-			\item<2-> Previous work is limited to \bad{deep parallel
-				      networks} \citep{ergen2021global, wang2023parallel}.
+			\item<2-> Convex duality approaches work for
+			      \bad{deep parallel networks}
+			      \citep{ergen2021global, wang2023parallel}.
 			      \vspace{1ex}
 
-			\item<3-> We abandon strong duality and argue by \good{reductions}.
+			\item<3-> But \bad{duality fails} for fully-connected models.
+			      \vspace{1ex}
+
+			\item<4-> We abandon strong duality and argue by \good{reductions}.
 		\end{itemize}
 		\column{0.5\textwidth}
 		\begin{center}
@@ -470,19 +474,20 @@
 	\vspace{1ex}
 
 	\begin{enumerate}
-		\item \citet{pilanci2020convex} have already shown us that
+		\item Pilanci et al. show that there exists
+		      \( \textcolor{mikadoyellow}{T^{(2)}} \in \R^{d_0 \times p_1 \times c} \) s.t.
 		      \[
 			      \rbr{X W^{(1)}}_+ W^{(2)}
 			      = \sum_{j_1 = 1}^{p_1} \textcolor{violet}{D^{(1)}_{j_1}} X \textcolor{mikadoyellow}{T^{(2)}_{j_1}},
 		      \]
 		      \pause
 		      \begin{itemize}
-			      \item \( \textcolor{violet}{D_{j_1}^{(1)}} \) linearizes the ReLU:
-			            \( \textcolor{violet}{D_{j_1}^{(1)}} X W^{(1)}_{\cdot, j_1} = \rbr{X W^{(1)}_{\cdot, j_1}}_+ \).
+			      \item The parameter \( \textcolor{mikadoyellow}{T^{(2)}_{j_1}} \) is constrained
+			            to a subspace \( \calC^{(1)}_{j_1} \),
 			            \pause
 			            \vspace{0.5ex}
-			      \item The parameter \( \textcolor{mikadoyellow}{T^{(2)}_{j_1}} \) is constrained
-			            to a subspace \( \calC^{(1)}_{j_1} \).
+			      \item \( \textcolor{violet}{D_{j_1}^{(1)}} \) is a
+			            \underline{ReLU activation pattern}.
 		      \end{itemize}
 	\end{enumerate}
 \end{frame}
@@ -548,26 +553,41 @@
 \end{frame}
 
 \begin{frame}{Linear Tensor Models: Putting it Together}
-	\begin{itemize}
-		\item \textbf{Linearization}:
-		      \(
-		      \rbr{X W^{(1)}}_+ W^{(2)}
-		      = \sum_{j_1 = 1}^{p_1} \textcolor{violet}{D^{(1)}_{j_1}} X \textcolor{mikadoyellow}{T^{(2)}_{j_1}},
-		      \)
-		      \pause
-		      \vspace{1ex}
+	\begin{columns}
 
-		\item \textbf{Data Tensor}: \( X^{(2)}_{j_1} = \textcolor{violet}{D^{(1)}_{j_1}} X \)
-		      \pause
-		      \vspace{1ex}
+		\begin{column}{0.8\textwidth}
+			\centering
+			\begin{itemize}
+				\item \textbf{Linearization}:
+				      \(
+				      \rbr{X W^{(1)}}_+ W^{(2)}
+				      \!=\!\! \sum\limits_{j_1 = 1}^{p_1} \! \! \textcolor{violet}{D^{(1)}_{j_1}} X \textcolor{mikadoyellow}{T^{(2)}_{j_1}}
+				      \)
+				      \pause
+				      \vspace{0.75ex}
 
-		\item \textbf{Linear Reduction Operator}:
-		      \( \green{X^{(2)} \odot T^{(2)}} = \sum_{j_1} X^{(2)}_{j_1} T^{(2)}_{j_1} \)
-	\end{itemize}
+				\item \textbf{Data Tensor}: \( X^{(2)}_{j_1} = \textcolor{violet}{D^{(1)}_{j_1}} X \)
+				      \pause
+				      \vspace{1ex}
+
+				\item \textbf{Tensor Operator}:
+				      \( \green{X^{(2)} \odot T^{(2)}} \!=\! \sum_{j_1} X^{(2)}_{j_1} T^{(2)}_{j_1} \)
+				      \pause
+
+			\end{itemize}
+			\hspace{33.7ex} \( \!=\! \sum_{j_1} D_{j_1}^{(1)} X T^{(2)}_{j_1} \)
+			\vspace{1ex}
+		\end{column}
+		\begin{column}{0.2\textwidth}
+			\centering
+			\uncover<1->{\includegraphics[width=\textwidth]{assets/tensor_x.png}}
+		\end{column}
+	\end{columns}
 
 	\pause
 	\horizontalrule
-	\vspace{1ex}
+	\vspace{-5ex}
+
 	\begin{align*}
 		f_\theta(X)
 		 & = \rbr{\rbr{\textcolor{brightpink}{\rbr{X W^{(1)}}_+ W^{(2)}}}_+ W^{(3)} \cdots }_+ W^{(L)} \\
@@ -623,7 +643,7 @@
 	\pause
 	\vspace{1ex}
 
-	\textbf{A}: Each entry is a sum over (disjoint) paths in the network
+	\textbf{A}: Each entry is a sum over different paths in the network
 	DAG,
 	\[
 		T^{(L)}_{i_0, j_1, \ldots, j_{L-1}, i_{L}}
@@ -647,7 +667,7 @@
 
 \begin{frame}{Poly-Time Fitting: Complexity}
 	The tensor \( T^{(L)} \) is a
-	\( \good{d} \times \bad{p_1 \times \cdots \times p_{L-1}} \times \good{c} \)
+	\( \good{d_0} \times \bad{p_1 \times \cdots \times p_{L-1}} \times \good{c} \)
 	dimensional.
 
 	\vspace{1ex}
@@ -677,7 +697,7 @@
 		      \pause
 
 		      \begin{itemize}
-			      \item This is \good{polynomial} when \( d \) is fixed!
+			      \item This is \good{polynomial} when \( d_0 \) is fixed!
 		      \end{itemize}
 
 		      \vspace{2ex}
@@ -701,7 +721,7 @@
 	\begin{center}
 		\large
 		\textbf{Easier Problem}:
-		when can \( f_{\theta_l} \) \good{memorize} \( \rbr{X, y}? \)
+		when can \( f_{\theta_l} \) \good{interpolate} \( \rbr{X, y}? \)
 	\end{center}
 
 \end{frame}
@@ -741,8 +761,8 @@
 		      \pause
 		      \vspace{1ex}
 
-		\item \textbf{Open Question}: is there a \underline{dimension-dependent}
-		      bound like the \( d_1 = 4\ceil{n/d} \) known for models with bias \citep{bubeck2020memorization}?
+		      %\item \textbf{Open Question}: is there a \underline{dimension-dependent}
+		      %      bound like the \( d_1 = 4\ceil{n/d} \) known for models with bias \citep{bubeck2020memorization}?
 
 	\end{itemize}
 
@@ -757,8 +777,8 @@
 		the number of activation patterns satisfies
 		\begin{equation*}\label{eq:activation-pattern-bound}
 			\begin{aligned}
-				p_l & \leq 2 r \rbr{e \frac{n - 1}{r}}^{r} & \mbox{if \( l = 1 \)}  \\
-				p_l & = 2^{n_{s}}                          & \mbox{if \( l > 1 \)}.
+				p_l & \leq 2 r \rbr{e \frac{n - 1}{r}}^{r} & \mbox{if \( l = 1 \)}     \\
+				p_l & = 2^{n_{s}}                          & \mbox{if \( l \geq 2 \)}.
 			\end{aligned}
 		\end{equation*}
 		\vspace{-1ex}
@@ -785,13 +805,13 @@
 	\vspace{1ex}
 
 	\begin{itemize}
-		\item[$\longrightarrow$] \good{Yes!} But we need restrict the
+		\item[$\longrightarrow$] \good{Yes!} But we need to restrict the
 		      activations to a basis of \( D^{(l)} \).
 		      \pause
 		      \vspace{0.5ex}
-		\item[$\longrightarrow$] Intuition:
+		\item[$\longrightarrow$] \textbf{Intuition}:
 		      \( X^{(2)} = [D^{(1)}_{j_1} X \cdots D^{(1)}_{p_1} X] \)
-		      is \good{massively over-complete}.
+		      is \good{very over-complete}.
 	\end{itemize}
 
 \end{frame}
@@ -799,19 +819,20 @@
 \begin{frame}{Poly-Time Fitting: Representative Activations}
 
 	\begin{columns}
-		\begin{column}{0.55\textwidth}
+		\begin{column}{0.60\textwidth}
 			\begin{beamercolorbox}[wd=\textwidth,sep=1em]{result}
-				\textbf{Lemma}: There exists a basis \( \tilde{\calD} \) of \( \calD^{(l)} \)
-				with at most \( \min\cbr{n, n_u+1} \) patterns,
-				where \( n_u \) is the number of unique unsigned directions in
-				\( X \).
+				\textbf{Lemma} (\good{Representative Patterns}):
+				There exists a basis \( \tilde{\calD} \) for \( \calD^{(l)} \)
+				with at most \( \min\cbr{n, n_u+1} \) patterns, where \( n_u \)
+				is the number of \underline{unique unsigned directions} in \( X \).
 			\end{beamercolorbox}
 		\end{column}%
-		\hspace{-5ex}
+		\hspace{-8ex}
 		\begin{column}{0.4\textwidth}%
 			\begin{figure}
 				\centering
-				\includegraphics[width=0.9\textwidth]{assets/sphere_half_great_circle.png}
+				\includegraphics[width=0.75\textwidth]{assets/sphere_half_great_circle.png}%
+				%\hspace{-2ex}
 			\end{figure}
 		\end{column}
 	\end{columns}
@@ -820,19 +841,19 @@
 	\pause
 
 	\begin{beamercolorbox}[wd=\textwidth,sep=1em]{result}
-		\textbf{Theorem}: If \( d_l \geq m_l^* \) (\( m_l^* \leq n \)) for every
+		\textbf{Theorem}: If \( d_l \geq m_l^* \) (\( m_l^* \leq \min\cbr{n, n_u+1} \)) for every
 		\( l \in [L-1] \), then
 		\[
-			\theta^* \in \argmin_{\theta} \calL(f_\theta(X), y),
+			\theta^* \in \argmin \calL(f_\theta(X), y),
 		\]
 		can be computed in \( O(n^2 d_0 + n^3 + nc) \) time
-		using only the \good{representative activations} from \( \tilde{\calD} \).
+		using only \( \tilde{\calD} \).
 	\end{beamercolorbox}
 
-	%\begin{itemize}
-	%    \item Does not contradict \bad{NP-Hardness} because
-	%          layers are \good{wide}: \( m_l \geq \min\cbr{n, n_u+1} \).
-	%\end{itemize}
+	\begin{itemize}
+		\item Does not contradict \bad{NP-Hardness} because
+		      layers are \good{wide}.
+	\end{itemize}
 
 \end{frame}
 
@@ -856,8 +877,8 @@
 		in
 		\[
 			\tilde{O}\rbr{
-				n_u^{3.5} (n + d)^{3.5}) \log(1 /\epsilon)
-				+ n_u n d \log(1 / \epsilon)
+				n_u^{3.5} (n + d_0)^{3.5}) \log(1 /\epsilon)
+				+ n_u n d_0 \log(1 / \epsilon)
 			}.
 		\]
 	\end{beamercolorbox}
@@ -866,9 +887,9 @@
 
 	\begin{itemize}
 		\item \( \textcolor{brightpink}{g(X, y)} \) measures the price
-		      you pay in the regularizer \( \norm{\theta}_F^2 \) by restricting 
-              \( f_{\theta} \) to use only the \good{representative activations} 
-              in \( \tilde{\calD} \).
+		      you pay in the regularizer \( \norm{\theta}_F^2 \) by restricting
+		      \( f_{\theta} \) to use only the \good{representative activations}
+		      in \( \tilde{\calD} \).
 	\end{itemize}
 
 \end{frame}
@@ -886,7 +907,8 @@
 	\begin{center}
 		What about the space of \textbf{equivalent models}?
 		\[
-            \calS(\theta) = \cbr{\theta' : f_{\theta'}(X) = f_{\theta}(X)}.
+			\calS_\Delta(\theta) = \cbr{\theta' \in \Delta
+				: f_{\theta'}(X) = f_{\theta}(X)}.
 		\]
 	\end{center}
 
@@ -899,9 +921,10 @@
 
 	\begin{beamercolorbox}[wd=\textwidth,sep=1em]{result}
 		\textbf{Theorem}:
-		Every ReLU parameter \( \theta \) is equivalent to some \( \Tk(\theta) \in \calCk \).
+		Every ReLU parameter \( \theta \in \Delta \) is equivalent to some
+		\( \Tk(\theta) \in \calCk \).
 		Conversely, every \( \Tk \in \calCk \) is associated with a set
-		\( \Theta(\Tk) \) of equivalent ReLU parameters.
+		\( \Theta_\Delta(\Tk) \) of equivalent ReLU parameters.
 	\end{beamercolorbox}
 \end{frame}
 
@@ -914,7 +937,7 @@
 		\uncover<4->{= \Xk \odot \rbr{\Tk(\theta) + \textcolor{mikadoyellow}{N^{(L)}}}}
 	\]
 	\uncover<5->{
-			\[ \implies f_\theta(X) = f_{\textcolor{brightpink}{\theta'}}(X) \text{ for every } \textcolor{brightpink}{\theta'} \in \Theta\rbr{\Xk \odot \rbr{\Tk(\theta) + \textcolor{mikadoyellow}{N^{(L)}}}} \]
+			\[ \implies f_\theta(X) = f_{\textcolor{brightpink}{\theta'}}(X) \text{ for every } \textcolor{brightpink}{\theta'} \in \Theta_\Delta\rbr{\Tk(\theta) + \textcolor{mikadoyellow}{N^{(L)}}} \]
 		}
 
 	\uncover<6->{In fact, we can find every \good{ReLU network symmetry} this way!
@@ -925,28 +948,29 @@
 			\begin{beamercolorbox}[wd=\textwidth,sep=1em]{result}
 				\textbf{Proposition}:
 				Consider any \( L \)-layer ReLU neural network parameterized by
-				\( \theta \in \Theta \).
-				The set of all equivalent networks is
+				\( \theta \in \Delta \).
+				The set of all equivalent networks satisfying architecture
+                \( \Delta \) is
 				\begin{equation*}
-					\calS(\theta) = \bigcup \Theta(\Tk) : \Tk \in \Tk(\theta) + \Null(\Xk) \cap \calCk.
+					\calS_\Delta(\theta) = \bigcup \Theta_\Delta(\Tk) : \Tk \in \Tk(\theta) + \Null(\Xk) \cap \calCk.
 				\end{equation*}
 				\vspace{-2ex}
 			\end{beamercolorbox}
 		}
-	\begin{itemize}
-		\item<8-> \textbf{Open Question}: what \good{interesting symmetries}
-		      exist and how do they affect \good{generalization performance}?
-	\end{itemize}
+	%\begin{itemize}
+	%    \item<8-> \textbf{Open Question}: what \good{interesting symmetries}
+	%          exist and how do they affect \good{generalization performance}?
+	%\end{itemize}
 \end{frame}
 
 \begin{frame}{Parameter Symmetries: Optimal Set}
 	\begin{itemize}
-		\item Take \( \textcolor{mikadoyellow}{\theta^*} \in \argmin_{\theta} \calL(f_\theta(X), y) \).
+		\item Take \( \textcolor{mikadoyellow}{\theta^*} \in \argmin_{\theta \in \Delta} \calL(f_\theta(X), y) \).
 		      \pause
 		      \vspace{1ex}
 
-		\item The model \good{symmetry operator} \( \calS(\theta^*) \) allows
-		      us to characterize the \good{optimal set} \( \Theta^* = \argmin_{\theta} \calL(f_\theta(X), y) \).
+		\item The model \good{symmetry operator} \( \calS_\Delta(\theta^*) \) allows
+		      us to characterize the \good{optimal set} \( \Theta^* = \argmin_{\theta \in \Delta} \calL(f_\theta(X), y) \).
 	\end{itemize}
 
 	\pause
@@ -956,13 +980,15 @@
 		\textbf{Theorem}:
 		The set of all optimal \( L \)-layer ReLU networks is
 		\[
-			\Theta^*
-			= \calS(\textcolor{mikadoyellow}{\theta^*})
-			= \bigcup \Theta(\Tk) : \Tk \in \Tk(\textcolor{mikadoyellow}{\theta^*}) + \Null(\Xk) \cap \calCk.
+			\Theta^*_\Delta
+			\!=\! \calS_\Delta(\textcolor{mikadoyellow}{\theta^*})
+			\!=\! \bigcup \Theta_\Delta(\Tk)
+			\!:\! \Tk \!\in\! \Tk(\textcolor{mikadoyellow}{\theta^*}) \!+\! \Null(\Xk) \cap \calCk.
 		\]
 		If \( d_l \geq m_l^* \) (\( m_l^* \leq n \)) for every \( l \in [L-1] \), then
 		\begin{equation*}
-			\Theta^* = \bigcup \Theta(\Tk) : \Tk \in \textcolor{violet}{\Tkopt} + \Null(\Xk) \cap \calCk,
+			\Theta^*_\Delta = \bigcup \Theta_\Delta(\Tk)
+			: \Tk \in \textcolor{violet}{\Tkopt} + \Null(\Xk) \cap \calCk,
 		\end{equation*}
 		where \( \textcolor{violet}{\Tkopt} \) is a solution to the equivalent tensor problem.
 	\end{beamercolorbox}
@@ -1007,37 +1033,37 @@
 	\end{itemize}
 \end{frame}
 
-\begin{frame}{Open Problems}
+%\begin{frame}{Open Problems}
 
-	\begin{center}
-		\Large There are many open problems!
-	\end{center}
+%    \begin{center}
+%        \Large There are many open problems!
+%    \end{center}
 
-	\pause
-	\vspace{1ex}
-	\horizontalrule
-	\vspace{1ex}
+%    \pause
+%    \vspace{1ex}
+%    \horizontalrule
+%    \vspace{1ex}
 
-	\begin{itemize}
-		\item \textbf{Regularization}. ReLU networks are
-		      \bad{over-complete}; can we also study \good{regularized}  
-              problems using the tensor formulation?
+%    \begin{itemize}
+%        \item \textbf{Regularization}. ReLU networks are
+%              \bad{over-complete}; do deep (\( L \geq 3 \)) \good{regularized}
+%              problems admit a tensor formulation?
 
-		      \pause
-		      \vspace{1ex}
+%              \pause
+%              \vspace{1ex}
 
-		\item \textbf{Generalization}. Even for regularized problems,
-		      there are \bad{infinitely many solutions}; how different
-		      is their \good{test behavior}?
+%        \item \textbf{Generalization}. Even for regularized problems,
+%              there are \bad{infinitely many solutions}; how different
+%              is their \good{test behavior}?
 
-		      \pause
-		      \vspace{1ex}
+%              \pause
+%              \vspace{1ex}
 
-		\item \textbf{Training}. We still need to compare
-		      \good{global optimization} against \bad{local methods};
-		      are training objectives \good{well-specified}?
-	\end{itemize}
-\end{frame}
+%        \item \textbf{Training}. We still need to compare
+%              \good{global optimization} against \bad{local methods};
+%              are training objectives \good{well-specified}?
+%    \end{itemize}
+%\end{frame}
 
 %% bibliography
 \begin{frame}[allowframebreaks]{References}
