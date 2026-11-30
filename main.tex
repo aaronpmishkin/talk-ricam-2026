@@ -761,8 +761,8 @@
 		      \pause
 		      \vspace{1ex}
 
-		      %\item \textbf{Open Question}: is there a \underline{dimension-dependent}
-		      %      bound like the \( d_1 = 4\ceil{n/d} \) known for models with bias \citep{bubeck2020memorization}?
+		\item \textbf{Open Question}: is there a \underline{dimension-dependent}
+		      bound like the \( d_1 = 4\ceil{n/d} \) known for models with bias \citep{bubeck2020memorization}?
 
 	\end{itemize}
 
@@ -941,7 +941,7 @@
 		}
 
 	\uncover<6->{In fact, we can find every \good{ReLU network symmetry} this way!
-			\vspace{2ex}
+			\vspace{1ex}
 		}
 
 	\uncover<7->{
@@ -954,19 +954,19 @@
 				\begin{equation*}
 					\calS_\Delta(\theta) = \bigcup \Theta_\Delta(\Tk) : \Tk \in \Tk(\theta) + \Null(\Xk) \cap \calCk.
 				\end{equation*}
-				\vspace{-2ex}
+				\vspace{-3ex}
 			\end{beamercolorbox}
 		}
-	%\begin{itemize}
-	%    \item<8-> \textbf{Open Question}: what \good{interesting symmetries}
-	%          exist and how do they affect \good{generalization performance}?
-	%\end{itemize}
+	\begin{itemize}
+		\item<8-> \textbf{Open Question}: what \good{interesting symmetries}
+		      exist and how do they affect \good{generalization performance}?
+	\end{itemize}
 \end{frame}
 
 \begin{frame}{Parameter Symmetries: Examples}
 
 	\textbf{Recall}: \( \Xk \odot \Tk = \displaystyle\sum_{j_1, \ldots, j_{L-1}}
-    \sbr{\bad{\displaystyle\prod_{l=1}^{L-1} D^{(l)}_{j_l}}} X \Tk_{j_1, \ldots, j_{L-1}} \).
+	\sbr{\bad{\displaystyle\prod_{l=1}^{L-1} D^{(l)}_{j_l}}} X \Tk_{j_1, \ldots, j_{L-1}} \).
 
 	\pause
 	\horizontalrule
@@ -1085,37 +1085,37 @@
 	\end{itemize}
 \end{frame}
 
-%\begin{frame}{Open Problems}
+\begin{frame}{Open Problems}
 
-%    \begin{center}
-%        \Large There are many open problems!
-%    \end{center}
+	\begin{center}
+		\Large There are many open problems!
+	\end{center}
 
-%    \pause
-%    \vspace{1ex}
-%    \horizontalrule
-%    \vspace{1ex}
+	\pause
+	\vspace{1ex}
+	\horizontalrule
+	\vspace{1ex}
 
-%    \begin{itemize}
-%        \item \textbf{Regularization}. ReLU networks are
-%              \bad{over-complete}; do deep (\( L \geq 3 \)) \good{regularized}
-%              problems admit a tensor formulation?
+	\begin{itemize}
+		\item \textbf{Regularization}. ReLU networks are
+		      \bad{over-complete}; do deep (\( L \geq 3 \)) \good{regularized}
+		      problems admit a tensor formulation?
 
-%              \pause
-%              \vspace{1ex}
+		      \pause
+		      \vspace{1ex}
 
-%        \item \textbf{Generalization}. Even for regularized problems,
-%              there are \bad{infinitely many solutions}; how different
-%              is their \good{test behavior}?
+		\item \textbf{Generalization}. Even for regularized problems,
+		      there are \bad{infinitely many solutions}; how different
+		      is their \good{test behavior}?
 
-%              \pause
-%              \vspace{1ex}
+		      \pause
+		      \vspace{1ex}
 
-%        \item \textbf{Training}. We still need to compare
-%              \good{global optimization} against \bad{local methods};
-%              are training objectives \good{well-specified}?
-%    \end{itemize}
-%\end{frame}
+		\item \textbf{Training}. We still need to compare
+		      \good{global optimization} against \bad{local methods};
+		      are training objectives \good{well-specified}?
+	\end{itemize}
+\end{frame}
 
 %% bibliography
 \begin{frame}[allowframebreaks]{References}
