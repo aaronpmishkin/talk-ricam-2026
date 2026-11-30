@@ -666,7 +666,7 @@
 \setbeamercolor{background canvas}{bg=white}
 
 \begin{frame}{Poly-Time Fitting: Complexity}
-	The tensor \( T^{(L)} \) is a
+	The tensor \( T^{(L)} \) is
 	\( \good{d_0} \times \bad{p_1 \times \cdots \times p_{L-1}} \times \good{c} \)
 	dimensional.
 
@@ -950,7 +950,7 @@
 				Consider any \( L \)-layer ReLU neural network parameterized by
 				\( \theta \in \Delta \).
 				The set of all equivalent networks satisfying architecture
-                \( \Delta \) is
+				\( \Delta \) is
 				\begin{equation*}
 					\calS_\Delta(\theta) = \bigcup \Theta_\Delta(\Tk) : \Tk \in \Tk(\theta) + \Null(\Xk) \cap \calCk.
 				\end{equation*}
@@ -961,6 +961,58 @@
 	%    \item<8-> \textbf{Open Question}: what \good{interesting symmetries}
 	%          exist and how do they affect \good{generalization performance}?
 	%\end{itemize}
+\end{frame}
+
+\begin{frame}{Parameter Symmetries: Examples}
+
+	\textbf{Recall}: \( \Xk \odot \Tk = \displaystyle\sum_{j_1, \ldots, j_{L-1}}
+    \sbr{\bad{\displaystyle\prod_{l=1}^{L-1} D^{(l)}_{j_l}}} X \Tk_{j_1, \ldots, j_{L-1}} \).
+
+	\pause
+	\horizontalrule
+
+	\textbf{Swap Symmetries}:
+	\pause
+
+	\begin{itemize}
+		\item Find \( (j_1, \ldots, j_{L-1}) \), \( (j_{1}', \ldots, j_{L-1}') \)
+		      s.t.
+		      \(
+		      \bad{\displaystyle\prod_{l = 1}^{L-1} \Dl_{j_l}
+			      \!=\!\displaystyle\prod_{l = 1}^{L-1} \Dl_{j_l'}}
+		      \).
+		      \pause
+
+		\item \good{Swap via}
+		      \(
+		      \tilde{T}^{(L)}_{j_1, \ldots, j_{L-1}}
+		      = \Tk_{j_1', \ldots, j_{L-1}'}
+		      \),
+		      \(
+		      \tilde{T}^{(L)}_{j_1', \ldots, j_{L-1}'}
+		      = \Tk_{j_1, \ldots, j_{L-1}}.
+		      \)
+	\end{itemize}
+
+	\pause
+	\vspace{1ex}
+
+	\textbf{Perturbation Symmetries}:
+	\pause
+	\begin{itemize}
+		\item Find \( \calI = \text{Non-zero}(\bad{\displaystyle\prod_{l=1}^{L-1} D^{(l)}_{j_l}}) \) such that \( \abs{\calI} < d_0 \).
+		      \pause
+		      \vspace{0.5ex}
+
+		\item Take \( N^{(L)}_{j_1, \ldots, j_{L-1}} \in \Null(X_\calI) \)
+		      and \good{perturb} \( \Tk \) as
+		      \[
+			      \tilde{T}^{(L)}_{j_1, \ldots, j_{L-1}} =
+			      \Tk_{j_1, \ldots, j_{L-1}} + N^{(L)}_{j_1, \ldots, j_{L-1}}
+		      \]
+
+	\end{itemize}
+
 \end{frame}
 
 \begin{frame}{Parameter Symmetries: Optimal Set}
